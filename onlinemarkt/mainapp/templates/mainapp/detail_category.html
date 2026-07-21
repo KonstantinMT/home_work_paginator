@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header>
+    <a href="{% url 'index' %}">На главную</a>
+    <h1 style="font-size: 25px; color: #FFFFFF;">{{ category.name }}</h1>
+</header>
+<div class="main">
+    {% for p in page_obj %}
+        <a href="#">{{ p.product_name|truncatechars:50 }}</a>
+        <img src="{{ p.product_image.url }}" alt="" width="300px">
+    {% endfor %}
+</div>
+
+<div class="paginator">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+    {% endif %}
+
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Вперед</a>
+    {% endif %}
+</div>
+</body>
+</html>
